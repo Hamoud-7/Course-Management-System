@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EdUnity</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand" aria-label="EdUnity home">
+        <div class="logo" aria-hidden="true">EU</div>
+        <div class="brand-text">
+          <div class="brand-name">EdUnity</div>
+          <div class="brand-tag">Online Course Management</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#courses">Courses</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <button class="btn btn-ghost" id="themeBtn" type="button" aria-label="Toggle theme">
+        <span class="icon" aria-hidden="true">◐</span>
+        <span class="hide-sm">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Welcome to EdUnity platform</p>
+          <h1>Find the right course. Enroll in minutes.</h1>
+          <div class="search-row" role="search">
+            <label class="sr-only" for="searchInput">Search courses</label>
+            <input id="searchInput" class="search" type="search" placeholder="Search a course name (e.g., Web Development)" autocomplete="off" />
+            <button id="searchBtn" class="btn" type="button">Search</button>
+          </div>
+
+          <div class="hero-stats" aria-label="Platform stats">
+            <div class="stat">
+              <div class="stat-num" id="statCourses">—</div>
+              <div class="stat-label">Courses</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" id="statCategories">—</div>
+              <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num" id="statInstructors">—</div>
+              <div class="stat-label">Instructors</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Enrollment preview">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Quick enroll</h2>
+              <p class="card-sub">Pick a course and enroll using your name + email.</p>
+            </div>
+
+            <div class="card-body">
+              <label class="field">
+                <span>Course</span>
+                <select id="quickCourseSelect"></select>
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Your name</span>
+                  <input id="quickName" type="text" placeholder="e.g., Alice" />
+                </label>
+                <label class="field">
+                  <span>Email</span>
+                  <input id="quickEmail" type="email" placeholder="e.g., alice@example.com" />
+                </label>
+              </div>
+
+              <button id="quickEnrollBtn" class="btn btn-primary" type="button">Enroll</button>
+              <p class="notice" id="quickNotice" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Available Courses</h2>
+          </div>
+
+          <div class="filters">
+            <label class="field field-inline">
+              <span class="sr-only">Category filter</span>
+              <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+              </select>
+            </label>
+
+            <label class="field field-inline">
+              <span class="sr-only">Sort</span>
+              <select id="sortSelect" aria-label="Sort courses">
+                <option value="title">Sort: Title</option>
+                <option value="priceAsc">Sort: Price (low → high)</option>
+                <option value="priceDesc">Sort: Price (high → low)</option>
+                <option value="enrolledDesc">Sort: Popularity</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="coursesGrid" class="grid"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <h3>No courses found</h3>
+          <p class="muted">Try a different search term or filter.</p>
+          <button class="btn" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How it works</h2>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Browse</h3>
+            <p>See all courses with price and instructor.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Search</h3>
+            <p>Find a course by name using case‑insensitive matching.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Enroll</h3>
+            <p>Provide name + email, enroll if the quota allows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>FAQ</h2>
+            <p class="muted">Common questions</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Is this connected to a real backend?</summary>
+          </details>
+          <details>
+            <summary>Can I add login / admin pages?</summary>
+          </details>
+          <details>
+            <summary>How do I host it?</summary>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Course details drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" data-close="drawer"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Course details">
+      <div class="drawer-head">
+        <div>
+          <div class="kicker" id="drawerCategory">—</div>
+          <h3 id="drawerTitle">—</h3>
+          <p class="muted" id="drawerMeta">—</p>
+        </div>
+        <button class="btn btn-ghost" data-close="drawer" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="pill-row">
+          <span class="pill pill-soft" id="drawerDuration">—</span>
+          <span class="pill pill-soft" id="drawerQuota">—</span>
+          <span class="pill pill-soft" id="drawerPlatform" hidden>—</span>
+        </div>
+
+        <div class="section-mini">
+          <h4>Syllabus</h4>
+          <p id="drawerSyllabus">—</p>
+        </div>
+
+        <div class="section-mini">
+          <h4>Instructor</h4>
+          <div class="instructor">
+            <div class="avatar" aria-hidden="true" id="drawerAvatar">JD</div>
+            <div>
+              <div class="instructor-name" id="drawerInstructor">—</div>
+              <div class="muted" id="drawerBio">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-mini">
+          <h4>Enrolled students</h4>
+          <ul class="list" id="drawerStudents"></ul>
+          <p class="muted" id="drawerStudentsEmpty" hidden>No enrolled students yet.</p>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="price">
+          <div class="price-label">Price</div>
+          <div class="price-num" id="drawerPrice">—</div>
+        </div>
+
+        <button class="btn btn-primary" id="drawerEnrollBtn" type="button">Enroll</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enroll modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Enroll in course">
+      <div class="modal-head">
+        <h3>Enroll</h3>
+        <button class="btn btn-ghost" data-close="modal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form class="modal-body" id="enrollForm">
+        <input type="hidden" id="enrollCourseId" />
+
+        <label class="field">
+          <span>Course</span>
+          <input id="enrollCourseName" type="text" readonly />
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span>Your name</span>
+            <input id="enrollName" type="text" required minlength="2" placeholder="Your full name" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input id="enrollEmail" type="email" required placeholder="name@email.com" />
+          </label>
+        </div>
+
+        <p class="notice" id="enrollNotice" aria-live="polite"></p>
+
+        <div class="modal-foot">
+          <button class="btn" data-close="modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Confirm Enrollment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <div class="brand-name">EdUnity</div>
+        <p class="muted">Demo UI for an Online Course Management System.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
